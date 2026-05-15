@@ -16,9 +16,9 @@ app.use(express.json());
 app.use(cors());
 
 cloudinary.config({
-  cloud_name: "dj8jcahzg",
-  api_key: "499937917694922",
-  api_secret: "sBOM1bpr66a5MzJSokXXaZamhy0",
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_APIKEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
 // Routes
