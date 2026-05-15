@@ -1,0 +1,27 @@
+info:
+  name: edit offer :id
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: "{{baseURL}}/offer/edit/6a047609e4c8bff4c9537b1a"
+  body:
+    type: multipart-form
+    data:
+      - name: picture
+        type: file
+        value:
+          - /Users/marinebarthelemy/Pictures/tmp/cd24607c73b9e66c561f35ea11d5d5ef-img_3204.jpg-200616.jpg
+      - name: price
+        type: text
+        value: "80"
+  auth:
+    type: bearer
+    token: JzU5HK6697RTOwPp5TE_GpbItKSQoI_m-kcYCKYdo6v1FZImwNJ_QzjxBUron8lW
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,24 @@
+info:
+  name: user signup
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseURL}}/user/signup"
+  body:
+    type: json
+    data: |-
+      {
+        "username": "JaneDoe",
+        "email": "janedoe@lereacteur.io",
+        "password": "qwerty",
+        "newsletter": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

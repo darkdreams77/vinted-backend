@@ -1,0 +1,17 @@
+info:
+  name: delete offer :id
+  type: http
+  seq: 8
+
+http:
+  method: DELETE
+  url: "{{baseURL}}/offer/delete/6a058afe01307174275f7616"
+  auth:
+    type: bearer
+    token: JzU5HK6697RTOwPp5TE_GpbItKSQoI_m-kcYCKYdo6v1FZImwNJ_QzjxBUron8lW
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

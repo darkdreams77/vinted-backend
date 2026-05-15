@@ -1,0 +1,48 @@
+info:
+  name: publish offer
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseURL}}/offer/publish"
+  body:
+    type: multipart-form
+    data:
+      - name: title
+        type: text
+        value: Chemise en jean délavée
+      - name: description
+        type: text
+        value: Chemise en jean femme délavée
+      - name: price
+        type: text
+        value: "7"
+      - name: condition
+        type: text
+        value: très bon état
+      - name: city
+        type: text
+        value: Paris
+      - name: brand
+        type: text
+        value: h&m
+      - name: size
+        type: text
+        value: "40"
+      - name: color
+        type: text
+        value: bleu
+      - name: picture
+        type: file
+        value:
+          - /Users/marinebarthelemy/Sites/lereacteur/backend/vinted/images/1778760259.webp
+  auth:
+    type: bearer
+    token: JzU5HK6697RTOwPp5TE_GpbItKSQoI_m-kcYCKYdo6v1FZImwNJ_QzjxBUron8lW
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

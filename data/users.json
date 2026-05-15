@@ -1,0 +1,20 @@
+[
+  {
+    "username": "JaneDoe",
+    "email": "janedoe@lereacteur.io",
+    "password": "qwerty",
+    "newsletter": true
+  },
+  {
+    "username": "JohnDoe2",
+    "email": "johndoe2@lereacteur.io",
+    "password": "yoyo",
+    "newsletter": true
+  },
+  {
+    "username": "JohnDoe",
+    "email": "johndoe@lereacteur.io",
+    "password": "azerty",
+    "newsletter": true
+  }
+]
