@@ -40,9 +40,6 @@ app.use(loginRoutes);
 const offerRoutes = require("./routes/offer");
 app.use(offerRoutes);
 
-const offersRoutes = require("./routes/offers");
-app.use(offersRoutes);
-
 // ------ ERROR 404 ------ //
 app.all(/.*/, (req, res) => {
   res.status(400).json({ message: "Page not found" });
