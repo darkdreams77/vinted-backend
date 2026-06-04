@@ -1,13 +1,23 @@
 const express = require("express");
 const uid = require("uid2");
+const cloudinary = require("cloudinary").v2;
 const sha256 = require("crypto-js/sha256");
 const encBase64 = require("crypto-js/enc-base64");
+const fileUpload = require("express-fileupload");
 
 const User = require("../models/User");
+const convertToBase64 = require("../utils/convertToBase64");
 
 const router = express.Router();
 
-router.post("/user/signup", async (req, res) => {
+// {
+//   "username": "JaneDoe",
+//   "email": "janedoe@lereacteur.io",
+//   "password": "qwerty",
+//   "newsletter": true
+// }
+
+router.post("/user/signup", fileUpload(), async (req, res) => {
   console.log("route : POST /user/signup");
 
   try {
@@ -42,11 +52,19 @@ router.post("/user/signup", async (req, res) => {
         salt,
       });
 
+      const convertedPicture = convertToBase64(req.files.avatar);
+      const uploadResult = await cloudinary.uploader.upload(convertedPicture, {
+        asset_folder: `/vinted/users/${user.id}`,
+      });
+
+      user.account.avatar = uploadResult;
+
       await user.save();
 
       const returnedResponse = {
         account: {
           username: user.account.username,
+          avatar: user.account.avatar,
         },
         token: user.token,
         _id: user._id,

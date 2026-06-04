@@ -7,14 +7,20 @@ http:
   method: POST
   url: "{{baseURL}}/user/signup"
   body:
-    type: json
-    data: |-
-      {
-        "username": "JaneDoe",
-        "email": "janedoe@lereacteur.io",
-        "password": "qwerty",
-        "newsletter": true
-      }
+    type: multipart-form
+    data:
+      - name: username
+        type: text
+        value: JaneDoe
+      - name: email
+        type: text
+        value: janedoe@lereacteur.io
+      - name: password
+        type: text
+        value: qwerty
+      - name: newsletter
+        type: text
+        value: "true"
   auth: inherit
 
 settings:

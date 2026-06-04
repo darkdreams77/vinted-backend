@@ -10,7 +10,7 @@ const convertToBase64 = require("../utils/convertToBase64");
 
 const router = express.Router();
 
-const limit = 5;
+const limit = 20;
 
 router.post(
   "/offer/publish",
@@ -20,8 +20,17 @@ router.post(
     console.log("route : POST /offer/publish");
 
     try {
-      const { title, description, price, condition, city, brand, size, color } =
-        req.body;
+      const {
+        title,
+        description,
+        price,
+        condition,
+        city,
+        brand,
+        size,
+        color,
+        payment,
+      } = req.body;
 
       const publishedOffer = new Offer({
         product_name: title,
@@ -42,6 +51,9 @@ router.post(
           },
           {
             EMPLACEMENT: city,
+          },
+          {
+            "MODE DE PAIEMENT": payment,
           },
         ],
         owner: req.user,
@@ -81,8 +93,17 @@ router.put(
         return res.status(400).json({ message: "Offer does not exist" });
       }
 
-      const { title, description, price, condition, city, brand, size, color } =
-        req.body;
+      const {
+        title,
+        description,
+        price,
+        condition,
+        city,
+        brand,
+        size,
+        color,
+        payment,
+      } = req.body;
 
       if (title) offerToEdit.product_name = title;
       if (description) offerToEdit.product_description = description;
@@ -92,6 +113,7 @@ router.put(
       if (size) offerToEdit.product_details["TAILLE"] = size;
       if (color) offerToEdit.product_details["COULEUR"] = color;
       if (city) offerToEdit.product_details["EMPLACEMENT"] = city;
+      if (payment) offerToEdit.product_details["MODE DE PAIEMENT"] = payment;
 
       if (req.files.picture) {
         const convertedPicture = convertToBase64(req.files.picture);
@@ -165,17 +187,18 @@ router.get("/offers", async (req, res) => {
     const skip = limit * (page - 1);
 
     const offers = await Offer.find(filters)
-      .select("product_name product_price -_id")
+      .populate("owner")
+      // .select("product_name product_price -_id")
       .sort(sorting)
       .limit(limit)
       .skip(skip);
 
-    const returnedObject = {
+    const resultResponse = {
       count,
       offers,
     };
 
-    return res.status(200).json(returnedObject);
+    return res.status(200).json(resultResponse);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

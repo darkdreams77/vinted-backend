@@ -39,7 +39,7 @@ http:
           - /Users/marinebarthelemy/Sites/lereacteur/backend/vinted/images/1778760259.webp
   auth:
     type: bearer
-    token: JzU5HK6697RTOwPp5TE_GpbItKSQoI_m-kcYCKYdo6v1FZImwNJ_QzjxBUron8lW
+    token: 6KTCv6R49I6cmtrCu0l3yCm-QhoDsmY1loXr-fMx_PraRE4gtRKObuj-JrLjcRFe
 
 settings:
   encodeUrl: true
