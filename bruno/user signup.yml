@@ -14,14 +14,17 @@ http:
         value: JaneDoe
       - name: email
         type: text
-        value: janedoe@lereacteur.io
+        value: janedoe3@lereacteur.io
       - name: password
         type: text
         value: qwerty
       - name: newsletter
         type: text
         value: "true"
-  auth: inherit
+      - name: avatar
+        type: file
+        value:
+          - /Users/marinebarthelemy/Pictures/tmp/tumblr_3b48549f71575db025f66d9e19a797d1_97d9307d_1280.jpg
 
 settings:
   encodeUrl: true

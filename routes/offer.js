@@ -10,7 +10,7 @@ const convertToBase64 = require("../utils/convertToBase64");
 
 const router = express.Router();
 
-const limit = 20;
+// const limit = 20;
 
 router.post(
   "/offer/publish",
@@ -167,7 +167,7 @@ router.get("/offers", async (req, res) => {
   console.log("route : GET /offers");
 
   try {
-    const { title, priceMin, priceMax, sort, page } = req.query;
+    const { title, priceMin, priceMax, sort, page, limit } = req.query;
 
     const filters = {};
     const sorting = {};
